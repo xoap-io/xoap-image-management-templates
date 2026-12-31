@@ -26,7 +26,7 @@ It is part of our [XOAP](https://xoap.io) Automation Forces Open Source communit
 
 **Key Features:**
 
-- 🖼️ **114 Autounattend Files** - Comprehensive unattended installation support for Windows Server (2019-2025) and Windows 11 across 5 hypervisor platforms (Windows Server 2016 is supported via Packer builds under `packer-hcl/vmware-iso/windows/w2k16-1607/`)
+- 🖼️ **114 Autounattend Files** - Comprehensive unattended installation support for Windows Server (2019-2025) and Windows 11 across 5 hypervisor platforms
 - ☁️ **Multi-Cloud Support** - AWS EC2, Azure VMs, Google Compute Engine with optimized provisioning scripts
 - 🔧 **Hypervisor Coverage** - VMware vSphere, Nutanix AHV, Citrix XenServer, Hyper-V Gen1/Gen2, Proxmox VE
 - 🎯 **Azure Stack HCI** - Dedicated support for Azure Stack HCI editions (Server 2022/2025)
@@ -112,9 +112,9 @@ You can install Packer from the Hashicorp website: https://developer.hashicorp.c
 
 ### Prerequisites
 
-All the available Packer configurations are provided "as is" without any warranty.
+Everything in this repository is provided "as is" without any warranty.
 
-They were tested and run with on following infrastructure:
+The former Packer configurations (up to release v0.4.1) were tested on the following infrastructure:
 
 - macOS Ventura 13.3.1
 - Hashicorp Packer 1.8.0
@@ -140,7 +140,7 @@ They were tested and run with on following infrastructure:
 
 #### Windows Versions
 
-- **Windows Server 2016** (1607) - 4 editions
+- **Windows Server 2016** (1607) - Scripts and image names only, no autounattend files
 - **Windows Server 2019** (1809) - 4 editions
 - **Windows Server 2022** (2108) - 5 editions (inc. Azure Stack HCI)
 - **Windows Server 2025** (2412) - 5 editions (inc. Azure Stack HCI)
@@ -209,11 +209,11 @@ PowerShell scripts for guest tools installation, optimization, and sysprep are l
 
 ### Pre-Commit-Hooks
 
-We added https://github.com/xoap-io/pre-commit-packer which enables validating and formatting the packer configuration files.
+The hooks in [.pre-commit-config.yaml](.pre-commit-config.yaml) check commit messages, file formats and GitHub workflows, and look for committed credentials. Install them once in your clone:
 
-> Every time you commit a change to your packer configuration files, the pre-commit hook will run and validate the configuration.
-
-Additionally it is crucial to have a pkrvars.hcl and a pkr.hcl file in every subfolder so that the packer configuration files are correctly formatted and validated.
+```bash
+pre-commit install --hook-type pre-commit --hook-type commit-msg
+```
 
 ### Windows Updates
 
@@ -265,7 +265,9 @@ See https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/ec2launch-v2.html for
 
 ### vmware-iso builder
 
-All VMware-based templates are located in the `packer-hcl/vmware-iso/` directory. Use the autounattend files from `autounattend/{version}/vsphere/` for automated installations.
+Use the autounattend files from `autounattend/{version}/vsphere/` for automated installations. Complete example sets for vSphere are in [examples/](examples/README.md).
+
+The former Packer templates in `packer-hcl/` are no longer part of this repository. They remain available in [release v0.4.1](https://github.com/xoap-io/xoap-image-management-templates/tree/v0.4.1/packer-hcl).
 
 **Example:**
 

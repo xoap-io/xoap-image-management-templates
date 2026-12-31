@@ -14,13 +14,7 @@ PowerShell:
 Shell:
 - changed-files:
   - any-glob-to-any-file: 'scripts/**/*.sh'
-Packer:
-- changed-files:
-  - any-glob-to-any-file: ['packer-hcl/**', 'templates/**']
 Autounattend:
 - changed-files:
   - any-glob-to-any-file: 'autounattend/**'
-OpenTofu:
-- changed-files:
-  - any-glob-to-any-file: 'opentofu/**'
 
