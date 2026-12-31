@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: size-label
-        uses: "pascalgn/size-label-action@v0.5.0"
+        uses: "pascalgn/size-label-action@v0.5.7"
         env:
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
         with:
@@ -25,7 +25,7 @@ jobs:
               "2000": "XXL"
             }
       - name: general-labels
-        uses: actions/labeler@v5
+        uses: actions/labeler@v6
         with:
           sync-labels: true
   pr-reviewer:
@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
         with:
           token: ${{ secrets.PAT || secrets.GITHUB_TOKEN }}
           fetch-depth: 0
